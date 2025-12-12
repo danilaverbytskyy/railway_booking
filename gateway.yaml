@@ -1,0 +1,19 @@
+openapi: 3.0.0
+info:
+  title: Railway Booking
+  version: 1.0.0
+
+paths:
+  /{proxy+}:
+    x-yc-apigateway-any-method:
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: bbapvvjfkph043ku9rqm
+        service_account_id: ajelai1talft2rvlgclg
+      parameters:
+        - in: path
+          name: proxy
+          required: false
+          schema:
+            type: string
+            default: "-"

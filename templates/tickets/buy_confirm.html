@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Покупка билета{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Подтверждение покупки</h1>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <p>
+            Вы покупаете билет по маршруту
+            <strong>{{ trip.origin.name }} → {{ trip.destination.name }}</strong>
+        </p>
+        <p>
+            Отправление: {{ trip.departure_time|date:"d.m.Y H:i" }}<br>
+            Прибытие: {{ trip.arrival_time|date:"d.m.Y H:i" }}
+        </p>
+        <p>Стоимость: <strong>{{ trip.base_price }} ₽</strong></p>
+        <p>Свободных мест осталось: {{ trip.seats_available }}</p>
+    </div>
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-success">Подтвердить покупку</button>
+    <a href="{% url 'search-page' %}" class="btn btn-secondary ms-2">Отмена</a>
+</form>
+{% endblock %}

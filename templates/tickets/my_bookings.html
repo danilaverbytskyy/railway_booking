@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Мои брони{% endblock %}
+
+{% block content %}
+<h1>Мои брони</h1>
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Маршрут</th>
+        <th>Поезд</th>
+        <th>Место</th>
+        <th>Создано</th>
+        <th>Действует до</th>
+        <th>Статус</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for b in bookings %}
+        <tr>
+            <td>{{ b.trip.route.origin.name }} → {{ b.trip.route.destination.name }}</td>
+            <td>{{ b.trip.train.number }}</td>
+            <td>{{ b.seat.seat_number }}</td>
+            <td>{{ b.created_at }}</td>
+            <td>{{ b.expires_at }}</td>
+            <td>
+                {% if b.is_confirmed %}
+                    <span class="badge bg-success">Подтверждена</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">В ожидании оплаты</span>
+                {% endif %}
+            </td>
+        </tr>
+    {% empty %}
+        <tr>
+            <td colspan="6">У вас пока нет броней.</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

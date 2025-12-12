@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Поиск билетов{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Поиск ЖД-билетов</h1>
+
+<form method="get" class="card shadow-sm p-4 mb-4">
+    {{ form.non_field_errors }}
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label class="form-label">{{ form.origin.label }}</label>
+            {{ form.origin }}
+            {% for error in form.origin.errors %}
+                <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">{{ form.destination.label }}</label>
+            {{ form.destination }}
+            {% for error in form.destination.errors %}
+                <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">{{ form.departure_date.label }}</label>
+            {{ form.departure_date }}
+            {% for error in form.departure_date.errors %}
+                <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="row align-items-end">
+        <div class="col-md-4 mb-3">
+            <label class="form-label">{{ form.return_date.label }}</label>
+            {{ form.return_date }}
+            {% for error in form.return_date.errors %}
+                <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="form-check mt-4">
+                {{ form.round_trip }}
+                <label class="form-check-label" for="{{ form.round_trip.id_for_label }}">
+                    {{ form.round_trip.label }}
+                </label>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3 text-md-end">
+            <button type="submit" class="btn btn-primary mt-4 w-100">
+                Найти билеты
+            </button>
+        </div>
+    </div>
+</form>
+
+{% if trips_there %}
+    <h2 class="mb-3">Поездки туда</h2>
+    <div class="list-group mb-4">
+        {% for trip in trips_there %}
+            <a href="{% url 'trip-detail' trip.pk %}"
+               class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                <div>
+                    <div><strong>{{ trip.origin.name }} → {{ trip.destination.name }}</strong></div>
+                    <div class="small text-muted">
+                        Отправление: {{ trip.departure_time|date:"d.m.Y H:i" }},
+                        прибытие: {{ trip.arrival_time|date:"d.m.Y H:i" }}
+                    </div>
+                    <div class="small text-muted">
+                        Поезд {{ trip.train_number }} · Свободных мест: {{ trip.seats_available }}
+                    </div>
+                </div>
+                <div class="text-end">
+                    <div class="fw-bold mb-1">{{ trip.base_price }} ₽</div>
+                    <a href="{% url 'trip-buy' trip.pk %}" class="btn btn-success btn-sm">
+                        Купить
+                    </a>
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+{% elif form.is_bound %}
+    <p>По вашему запросу не найдено поездок "туда".</p>
+{% endif %}
+
+{% if trips_back %}
+    <h2 class="mb-3">Поездки обратно</h2>
+    <div class="list-group mb-4">
+        {% for trip in trips_back %}
+            <a href="{% url 'trip-detail' trip.pk %}"
+               class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                <div>
+                    <div><strong>{{ trip.origin.name }} → {{ trip.destination.name }}</strong></div>
+                    <div class="small text-muted">
+                        Отправление: {{ trip.departure_time|date:"d.m.Y H:i" }},
+                        прибытие: {{ trip.arrival_time|date:"d.m.Y H:i" }}
+                    </div>
+                    <div class="small text-muted">
+                        Поезд {{ trip.train_number }} · Свободных мест: {{ trip.seats_available }}
+                    </div>
+                </div>
+                <div class="text-end">
+                    <div class="fw-bold mb-1">{{ trip.base_price }} ₽</div>
+                    <a href="{% url 'trip-buy' trip.pk %}" class="btn btn-success btn-sm">
+                        Купить
+                    </a>
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+{% endif %}
+{% endblock %}

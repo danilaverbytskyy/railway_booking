@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <h1 class="mb-4">Вход</h1>
+
+        <form method="post" class="card shadow-sm p-4">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            {% for field in form %}
+                {% if field.is_hidden %}
+                    {{ field }}
+                {% else %}
+                    <div class="mb-3">
+                        <label class="form-label" for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+                        {{ field }}
+                        {% for error in field.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+
+            {% if SMARTCAPTCHA_CLIENT_KEY %}
+                <div class="mb-3">
+                    <div
+                        id="captcha-container-login"
+                        class="smart-captcha"
+                        data-sitekey="{{ SMARTCAPTCHA_CLIENT_KEY }}"
+                        data-hl="ru"
+                    ></div>
+                </div>
+            {% endif %}
+
+            <button class="btn btn-primary w-100" type="submit">Войти</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

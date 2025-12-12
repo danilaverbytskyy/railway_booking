@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Отмена билета{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Отмена билета</h1>
+
+<p>
+    Вы уверены, что хотите отменить билет по маршруту
+    <strong>{{ ticket.trip.origin.name }} → {{ ticket.trip.destination.name }}</strong>
+    на {{ ticket.trip.departure_time|date:"d.m.Y H:i" }}?
+</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Да, отменить</button>
+    <a href="{% url 'my-tickets' %}" class="btn btn-secondary ms-2">Назад</a>
+</form>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Мои билеты{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Мои билеты</h1>
+
+{% if tickets %}
+    <div class="list-group">
+        {% for ticket in tickets %}
+            <div class="list-group-item d-flex justify-content-between align-items-start">
+                <div class="me-3">
+                    <div class="fw-bold">
+                        {{ ticket.trip.origin.name }} → {{ ticket.trip.destination.name }}
+                    </div>
+                    <div class="small text-muted">
+                        Отправление: {{ ticket.trip.departure_time|date:"d.m.Y H:i" }},
+                        прибытие: {{ ticket.trip.arrival_time|date:"d.m.Y H:i" }}
+                    </div>
+                    <div class="small">
+                        Пассажир: {{ ticket.passenger_last_name }} {{ ticket.passenger_first_name }}
+                        {% if ticket.passenger_middle_name %}{{ ticket.passenger_middle_name }}{% endif %}
+                    </div>
+                    <div class="small">
+                        Паспорт: {{ ticket.document_series }} {{ ticket.document_number }}
+                    </div>
+                    <div class="small text-muted">
+                        Куплен: {{ ticket.created_at|date:"d.m.Y H:i" }}
+                    </div>
+                    <div class="small">
+                        Статус:
+                        {% if ticket.is_active %}
+                            <span class="badge bg-success">Активный</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Отменён</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="text-end">
+                    {% if ticket.is_active %}
+                        <form method="post" action="{% url 'ticket-cancel' ticket.id %}">
+                            {% csrf_token %}
+                            <button class="btn btn-outline-danger btn-sm" type="submit">
+                                Отменить билет
+                            </button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>У вас пока нет купленных билетов.</p>
+{% endif %}
+{% endblock %}

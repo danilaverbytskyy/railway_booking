@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Поездка {{ trip.train_number }}{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">
+    {{ trip.origin.name }} → {{ trip.destination.name }}
+</h1>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <p><strong>Поезд:</strong> {{ trip.train_number }}</p>
+        <p>
+            <strong>Отправление:</strong>
+            {{ trip.departure_time|date:"d.m.Y H:i" }}
+        </p>
+        <p>
+            <strong>Прибытие:</strong>
+            {{ trip.arrival_time|date:"d.m.Y H:i" }}
+        </p>
+        <p><strong>Длительность:</strong> {{ trip.duration }}</p>
+        <p><strong>Свободных мест:</strong> {{ trip.seats_available }} из {{ trip.seats_total }}</p>
+        <p><strong>Стоимость:</strong> {{ trip.base_price }} ₽</p>
+    </div>
+</div>
+
+{% if user.is_authenticated %}
+    <form method="post" action="{% url 'trip-buy' trip.pk %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-success">
+            Купить билет
+        </button>
+    </form>
+{% else %}
+    <p>
+        Для покупки билета необходимо
+        <a href="{% url 'login' %}">войти</a> или
+        <a href="{% url 'register' %}">зарегистрироваться</a>.
+    </p>
+{% endif %}
+{% endblock %}
